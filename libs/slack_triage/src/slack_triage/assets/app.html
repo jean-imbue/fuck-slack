@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fuck slack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* palette: D90000 / FFEA93 / 8DB355 / 000000 */
+    --ink:#000000; --ink2:#0b0b0b;
+    --paper:#FBF7EA; --paper-edge:#ECE4CE;
+    --text:#1A1608; --muted:#7A7157;
+    --yes:#8DB355; --yes-ink:#557A2B;
+    --no:#FFEA93;  --no-ink:#8A6B00;
+    --fu:#D90000;  --fu-ink:#D90000;
+    --accent:#D90000;
+    --card-w: 400px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; color:var(--text);
+    font-family:Inter,system-ui,sans-serif;
+    background:var(--ink);
+    min-height:100%;
+    display:flex; flex-direction:column; align-items:center;
+    padding:24px 16px 40px;
+    overflow-x:hidden;
+  }
+  /* ---- header ---- */
+  header{width:100%; max-width:var(--card-w); display:flex; align-items:center; justify-content:space-between; margin-bottom:20px}
+  .brand{display:flex; align-items:center; gap:10px}
+  .brand .mark{
+    width:30px;height:30px;border-radius:9px;
+    background:linear-gradient(135deg,var(--fu),var(--yes));
+    display:grid;place-items:center;color:#fff;font-family:"Space Grotesk";font-weight:700;font-size:16px;
+    box-shadow:0 6px 18px rgba(217,0,0,.4);
+  }
+  .brand h1{font-family:"Space Grotesk";font-weight:700;font-size:18px;color:#fff;margin:0;letter-spacing:-.01em}
+  .progress{display:flex;gap:6px;align-items:center}
+  .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22);transition:.25s}
+  .dot.done{background:var(--yes)}
+  .dot.current{background:#fff;transform:scale(1.35)}
+  .count{font-family:"Space Mono";font-size:12px;color:rgba(255,255,255,.55);margin-left:8px}
+
+  /* ---- deck ---- */
+  .stage{position:relative;width:var(--card-w);max-width:92vw;min-height:300px;margin-top:6px}
+  .card{
+    position:relative;width:100%;min-height:280px;
+    background:var(--paper);
+    border-radius:16px;
+    border:1px solid #1c1c1c;
+    box-shadow:none;
+    padding:26px 26px 24px;
+    display:flex;flex-direction:column;
+    transform-origin:center bottom;
+    transition:transform .45s cubic-bezier(.2,.7,.2,1), opacity .4s;
+    will-change:transform;
+  }
+  .card.peek1{transform:translateY(14px) scale(.955);filter:brightness(.98)}
+  .card.peek2{transform:translateY(28px) scale(.91);filter:brightness(.95)}
+  .card.gone-right{transform:translateX(140%) rotate(14deg);opacity:0}
+  .card.gone-left{transform:translateX(-140%) rotate(-14deg);opacity:0}
+  .card.gone-down{transform:translateY(130%) rotate(-6deg);opacity:0}
+
+  .meta{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .avatar{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font-weight:700;font-family:"Space Grotesk";font-size:18px;flex:none}
+  .who{min-width:0}
+  .who .name{font-weight:600;font-size:16px;line-height:1.1}
+  .who .handle{font-family:"Space Mono";font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chan{margin-left:auto;font-family:"Space Mono";font-size:11px;color:var(--muted);background:#F2EEE5;border:1px solid var(--paper-edge);padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .body{font-size:17px;line-height:1.5;color:var(--text)}
+  .body .emoji-only{font-size:44px;line-height:1.2}
+  .time{margin-top:14px;font-family:"Space Mono";font-size:11px;color:var(--muted)}
+
+  /* inline reply that appears ON the card */
+  .reply{margin-top:14px;border-top:1px dashed var(--paper-edge);padding-top:14px;
+    opacity:0;transform:translateY(8px);transition:opacity .3s, transform .3s}
+  .reply.show{opacity:1;transform:none}
+  .reply .rlabel{font-family:"Space Mono";font-size:11px;color:var(--muted);text-align:right;margin-bottom:6px}
+  .reply .bubble{margin-left:auto;max-width:88%;padding:12px 14px;border-radius:14px 14px 4px 14px;
+    font-size:15px;line-height:1.45}
+  .reply .bubble.yes{background:var(--yes);color:#16260a}
+  .reply .bubble.no{background:var(--no);color:#4a3a00}
+  .reply .bubble.fu{background:var(--fu);color:#fff}
+  .reply .rstatus{font-family:"Space Mono";font-size:11px;color:var(--muted);text-align:right;margin-top:10px;display:flex;gap:8px;justify-content:flex-end;align-items:center}
+  .reply .rstatus.sent{color:var(--yes-ink)}
+  .sendnow{border:none;cursor:pointer;font-family:"Space Grotesk";font-weight:600;font-size:12px;color:#fff;
+    background:#000;padding:6px 12px;border-radius:9px;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
+  .sendnow:active{transform:translateY(1px)}
+  .spin{width:11px;height:11px;border-radius:50%;border:2px solid rgba(0,0,0,.15);border-top-color:var(--fu);animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .dots{letter-spacing:3px;opacity:.7;animation:pulse 1.1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.3}50%{opacity:.9}}
+
+  /* stamp */
+  .stamp{
+    position:absolute;top:44%;left:50%;
+    transform:translate(-50%,-50%) rotate(-16deg) scale(1.6);
+    font-family:"Space Grotesk";font-weight:700;font-size:52px;letter-spacing:.02em;
+    padding:8px 20px;border-radius:14px;border:5px solid;
+    opacity:0;pointer-events:none;text-transform:uppercase;
+    transition:opacity .3s ease;
+  }
+  .stamp.show{animation:thunk .5s cubic-bezier(.2,1.3,.4,1) forwards}
+  /* once the drafted reply text starts, drop the stamp */
+  .stamp.fade{animation:none;opacity:0}
+  @keyframes thunk{0%{opacity:0;transform:translate(-50%,-50%) rotate(-16deg) scale(2.4)}
+    35%{opacity:1;transform:translate(-50%,-50%) rotate(-16deg) scale(.92)}
+    55%{transform:translate(-50%,-50%) rotate(-16deg) scale(1.05)}
+    100%{opacity:1;transform:translate(-50%,-50%) rotate(-16deg) scale(1)}}
+  .stamp.yes{color:var(--yes-ink);border-color:var(--yes-ink)}
+  .stamp.no{color:var(--no-ink);border-color:var(--no-ink)}
+  .stamp.fu{color:var(--fu-ink);border-color:var(--fu-ink);font-size:44px}
+
+  /* ---- verdict buttons ---- */
+  .verdicts{width:var(--card-w);max-width:92vw;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:26px}
+  .verdict{
+    border:none;cursor:pointer;border-radius:12px;padding:18px 10px;
+    font-family:"Space Grotesk";font-weight:700;font-size:15px;color:#fff;
+    text-transform:uppercase;letter-spacing:.04em;
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .12s, filter .2s;
+  }
+  .verdict:active{transform:translateY(1px)}
+  .verdict:disabled{opacity:.35;cursor:default}
+  .v-yes{background:var(--yes);color:#16260a}
+  .v-no{background:var(--no);color:#4a3a00}
+  .v-fu{background:var(--fu);color:#fff}
+  .hint{width:var(--card-w);max-width:92vw;text-align:center;color:rgba(255,255,255,.4);font-size:12px;margin-top:16px;font-family:"Space Mono"}
+
+  /* ---- empty ---- */
+  .empty{width:var(--card-w);max-width:92vw;text-align:center;color:#fff;padding-top:70px;display:none}
+  .empty.show{display:block}
+  .empty .big{font-family:"Space Grotesk";font-weight:700;font-size:34px;letter-spacing:-.02em}
+  .empty p{color:rgba(255,255,255,.6);margin:10px 0 24px}
+  .btn{border:none;cursor:pointer;border-radius:12px;padding:13px 18px;font-family:"Space Grotesk";font-weight:600;font-size:14px;background:#F1EDE4;color:var(--text)}
+  .btn:active{transform:translateY(1px)}
+
+  .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#000;border:1px solid #222;color:#fff;padding:11px 12px 11px 18px;border-radius:14px;font-size:14px;opacity:0;transition:.3s;z-index:30;font-family:Inter;display:flex;align-items:center;gap:14px;box-shadow:0 16px 40px rgba(0,0,0,.6)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast .undo{background:rgba(255,255,255,.12);border:none;color:#fff;font-family:"Space Grotesk";font-weight:600;font-size:13px;padding:7px 12px;border-radius:9px;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><h1>fuck slack</h1></div>
+    <div class="progress" id="progress"></div>
+  </header>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="verdicts" id="verdicts">
+    <button class="verdict v-yes" data-v="yes">Yes</button>
+    <button class="verdict v-no" data-v="no">No</button>
+    <button class="verdict v-fu" data-v="fu">Fuck you</button>
+  </div>
+  <div class="empty" id="empty">
+    <div class="big">Inbox zero.</div>
+    <p>Nothing left to judge. Touch grass. 🌱</p>
+    <button class="btn" onclick="reset()">Shuffle the deck again</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const AV = ["#D90000","#8DB355","#B8860B","#2B2B2B","#A11530","#6E8F3C","#C9761A","#1A1A1A"];
+let MESSAGES = [];
+const STAMP = {yes:"Yes", no:"Nope", fu:"🖕"};
+const GONE = {yes:"gone-right", no:"gone-left", fu:"gone-down"};
+
+let deck = [];
+let idx = 0;
+let busy = false;
+let advanceT = null;
+
+const stage = document.getElementById('stage');
+const verdicts = document.getElementById('verdicts');
+
+function initials(n){return n.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}
+
+function renderProgress(){
+  const p = document.getElementById('progress');
+  p.innerHTML='';
+  deck.forEach((_,i)=>{
+    const d=document.createElement('span');
+    d.className='dot'+(i<idx?' done':i===idx?' current':'');
+    p.appendChild(d);
+  });
+  const c=document.createElement('span');
+  c.className='count';
+  c.textContent = idx>=deck.length ? 'done' : `${idx+1}/${deck.length}`;
+  p.appendChild(c);
+}
+
+function renderDeck(){
+  stage.innerHTML='';
+  const remaining = deck.slice(idx, idx+1);
+  remaining.forEach((m,i)=>{
+    const card=document.createElement('div');
+    card.className='card'+(i===1?' peek1':i===2?' peek2':'');
+    card.style.zIndex = 10-i;
+    const emoji = m.emojiOnly ? ' emoji-only' : '';
+    card.innerHTML=`
+      <div class="meta">
+        <div class="avatar" style="background:${AV[(idx+i)%AV.length]}">${initials(m.name)}</div>
+        <div class="who">
+          <div class="name">${m.name}</div>
+          <div class="handle">${m.handle}</div>
+        </div>
+        <div class="chan">${m.chan}</div>
+      </div>
+      <div class="body${emoji}">${escapeHtml(m.text).replace(/\n/g,'<br>')}</div>
+      <div class="time">${m.time}</div>
+      <div class="reply" data-reply></div>
+      <div class="stamp" data-stamp></div>`;
+    stage.appendChild(card);
+  });
+  const done = idx>=deck.length;
+  document.getElementById('empty').classList.toggle('show',done);
+  verdicts.style.visibility = done ? 'hidden' : 'visible';
+  renderProgress();
+}
+
+function escapeHtml(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+
+function setVerdictsEnabled(on){document.querySelectorAll('.verdict').forEach(b=>b.disabled=!on)}
+
+verdicts.addEventListener('click', async e=>{
+  const b=e.target.closest('.verdict'); if(!b||busy) return;
+  const v=b.dataset.v;
+  const msg=deck[idx];
+  if(!msg) return;
+  busy=true;
+  setVerdictsEnabled(false);
+  const top=stage.firstElementChild;
+
+  // 1) stamp thunk
+  const stamp=top.querySelector('[data-stamp]');
+  stamp.textContent=STAMP[v];
+  stamp.className='stamp '+v+' show';
+
+  // 2) reveal the reply area in a "writing" state while the AI drafts it
+  const reply=top.querySelector('[data-reply]');
+  reply.innerHTML=`
+    <div class="rlabel">You → ${escapeHtml(msg.name)}</div>
+    <div class="bubble ${v}" data-bubble><span class="dots">•••</span></div>
+    <div class="rstatus"><span class="spin"></span> writing reply…</div>`;
+  reply.classList.add('show');
+  const bubble=reply.querySelector('[data-bubble]');
+  const status=reply.querySelector('.rstatus');
+
+  // 3) ask the backend to draft the reply in this stance
+  let draftText=null;
+  try{
+    const r=await fetch('api/draft',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({name:msg.name,chan:msg.chan,text:msg.text,verdict:v})});
+    if(r.ok) draftText=(await r.json()).draft;
+  }catch(err){ draftText=null; }
+
+  if(!draftText){
+    // drafting failed — let the user retry this same card
+    bubble.textContent='(couldn’t write that one)';
+    status.classList.remove('sent');
+    status.innerHTML='⚠ couldn’t reach the writer — pick again';
+    setTimeout(()=>{ busy=false; renderDeck(); setVerdictsEnabled(true); }, 1400);
+    return;
+  }
+
+  // 4) show the draft, drop the stamp, then autosend and fly the card off
+  bubble.textContent=draftText;
+  stamp.classList.add('fade');
+  status.innerHTML='<span class="spin"></span> sending…';
+  setTimeout(()=>{
+    status.classList.add('sent');
+    status.innerHTML='✓ sent';
+    setTimeout(()=>{
+      top.classList.add(GONE[v]);
+      setTimeout(()=>{ idx++; renderDeck(); busy=false; setVerdictsEnabled(true); showUndo(msg.name); }, 380);
+    }, 1200);
+  }, 1300);
+});
+
+function showUndo(name){
+  const t=document.getElementById('toast');
+  t.innerHTML=`Sent to ${escapeHtml(name)} ✓ <button class="undo" onclick="undo()">Undo</button>`;
+  t.classList.add('show');
+  clearTimeout(advanceT);
+  advanceT=setTimeout(()=>t.classList.remove('show'),4500);
+}
+
+function undo(){
+  if(idx>0){idx--;renderDeck()}
+  document.getElementById('toast').classList.remove('show');
+}
+
+function reset(){idx=0;deck=MESSAGES.slice();renderDeck()}
+
+async function load(){
+  try{
+    const r=await fetch('api/messages');
+    MESSAGES=await r.json();
+  }catch(err){ MESSAGES=[]; }
+  deck=MESSAGES.slice();
+  idx=0;
+  renderDeck();
+}
+load();
+</script>
+</body>
+</html>

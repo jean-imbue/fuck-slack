@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160" role="img" aria-label="Fuck Slack: a Slack triage card with an AI-drafted reply and Yes / No / Fuck you buttons">
+  <defs>
+    <clipPath id="round"><rect x="0" y="0" width="240" height="160" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <!-- dark backdrop -->
+    <rect width="240" height="160" fill="#000000"/>
+    <rect width="240" height="6" fill="#D90000"/>
+
+    <!-- title -->
+    <text x="16" y="24" font-family="'Space Grotesk',Arial,sans-serif" font-size="14" font-weight="700" fill="#FBF7EA">fuck slack</text>
+
+    <!-- message card -->
+    <rect x="16" y="34" width="208" height="60" rx="9" fill="#FBF7EA" stroke="#ECE4CE" stroke-width="1"/>
+    <!-- avatar -->
+    <circle cx="34" cy="52" r="9" fill="#8DB355"/>
+    <text x="34" y="56" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="700" fill="#16260a">D</text>
+    <!-- sender + channel -->
+    <text x="49" y="50" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#1A1608">Dan Parker</text>
+    <text x="112" y="50" font-family="Arial,sans-serif" font-size="8" fill="#7A7157">#eng-platform</text>
+    <!-- message text lines -->
+    <rect x="49" y="60" width="160" height="6" rx="3" fill="#E4DBC2"/>
+    <rect x="49" y="72" width="120" height="6" rx="3" fill="#E4DBC2"/>
+
+    <!-- drafted reply bubble (fuck-you red) -->
+    <rect x="60" y="100" width="164" height="26" rx="9" fill="#D90000"/>
+    <rect x="72" y="108" width="128" height="5" rx="2.5" fill="#FBD5D5"/>
+    <rect x="72" y="117" width="88" height="5" rx="2.5" fill="#FBD5D5"/>
+
+    <!-- verdict buttons: Yes / No / Fuck you -->
+    <rect x="16" y="134" width="64" height="18" rx="6" fill="#8DB355"/>
+    <text x="48" y="146" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#16260a">Yes</text>
+
+    <rect x="88" y="134" width="64" height="18" rx="6" fill="#FFEA93"/>
+    <text x="120" y="146" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#8A6B00">No</text>
+
+    <rect x="160" y="134" width="64" height="18" rx="6" fill="#D90000"/>
+    <text x="192" y="146" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#FBF7EA">Fuck you</text>
+  </g>
+</svg>

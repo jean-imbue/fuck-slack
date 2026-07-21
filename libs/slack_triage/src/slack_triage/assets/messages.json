@@ -1,0 +1,18 @@
+[
+  {"name":"Dan Parker","handle":"@dan.parker","chan":"#eng-platform","time":"Today · 4:12 PM",
+   "text":"any chance you can review my PR before EOD? it's the auth refactor 🙏"},
+  {"name":"Priya Nair","handle":"@priya","chan":"DM","time":"Today · 2:47 PM",
+   "text":"did you get a chance to look at the deck?"},
+  {"name":"Marcus Lee","handle":"@marcus.lee","chan":"DM","time":"Today · 11:20 AM",
+   "text":"we still on for lunch friday?"},
+  {"name":"Jess Okafor","handle":"@jess","chan":"#design-crit","time":"Yesterday · 5:03 PM",
+   "text":"brain dump for the offsite:\n• redo the onboarding flow\n• kill the old color tokens\n• design↔eng sync cadence\n• hire a 2nd product designer\n• proper design-system audit\nthoughts?"},
+  {"name":"Tom Becker","handle":"@tom","chan":"DM","time":"Yesterday · 9:15 AM",
+   "text":"circling back on this 🙂 just following up on my message from last week — any update?"},
+  {"name":"Sam Rivera","handle":"@sam.rivera","chan":"DM","time":"Mon · 6:40 PM","emojiOnly":true,
+   "text":"🎉🎉🎉 congrats on the launch!!"},
+  {"name":"Nina Alvarez","handle":"@nina","chan":"DM","time":"Mon · 3:22 PM",
+   "text":"the client is asking for the Q3 numbers again — when can you get them?"},
+  {"name":"Devon Clark","handle":"@devon","chan":"DM","time":"Mon · 10:05 AM",
+   "text":"quick q — is staging down for anyone else? getting 502s"}
+]
